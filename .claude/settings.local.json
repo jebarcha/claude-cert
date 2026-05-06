@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"d:\\\\demos\\\\claude-cert\" -Recurse -Directory -Filter \"venv\")",
+      "Bash(Select-Object FullName)",
+      "Bash(Get-ChildItem -Path . -Depth 2 -Exclude venv)",
+      "Bash(Select-Object -Property FullName, PSIsContainer)",
+      "Bash(git config *)",
+      "PowerShell(@\\(\"domain1-exercise\", \"domain2-exercise\", \"domain4-exercise\", \"domain5-exercise\"\\) | ForEach-Object { Test-Path \"d:\\\\demos\\\\claude-cert\\\\$_\\\\.git\" })"
+    ]
+  }
+}

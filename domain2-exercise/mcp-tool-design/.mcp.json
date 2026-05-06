@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tool-design-demo": {
+      "command": "python",
+      "args": ["server_fixed.py"]
+    }
+  }
+}

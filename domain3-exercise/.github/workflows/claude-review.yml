@@ -1,0 +1,14 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Claude Security Review
+        run: claude -p "Review this PR for security vulnerabilities" --output-format json

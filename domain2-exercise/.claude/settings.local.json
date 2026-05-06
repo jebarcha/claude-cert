@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python server_fixed.py --help)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, '.'\\); from server_fixed import app; print\\('Server loaded successfully'\\)\")",
+      "Bash(python test_tools.py)",
+      "Bash(python test_broken.py)"
+    ]
+  }
+}

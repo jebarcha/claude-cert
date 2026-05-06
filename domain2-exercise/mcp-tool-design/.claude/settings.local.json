@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__tool-design-demo__lookup_order",
+      "mcp__tool-design-demo__get_customer"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "tool-design-demo"
+  ]
+}
