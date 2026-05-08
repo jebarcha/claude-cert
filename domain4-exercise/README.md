@@ -467,19 +467,79 @@ The problem is attention dilution, fixed with per-file analysis and cross-file i
 - **Same pattern flagged/missed inconsistently** → cross-file integration pass. One instance reviews all per-file findings together, surfaces contradictions, catches data flow issues spanning files.
 
 ---
+## Domain 4 Practice Exam
+Q1. Your code review tool flags three categories: security vulnerabilities, logic bugs, and style suggestions. 
+Developers have stopped acting on security findings entirely. Investigation reveals style suggestions have a 70% false positive rate. What is the correct immediate action?
+- A) Rewrite the system prompt to instruct Claude to be more precise across all categories
+- B) Raise the confidence threshold globally to reduce noise
+- C) Disable the style category and iterate on its prompts separately while keeping security and logic running
+- D) Switch to a larger model to improve overall accuracy
 
-## Practice Exam Results — 8/8
+Q2. Your contract extraction pipeline produces inconsistent results for the payment_terms field. Sometimes correctly populated, sometimes null, even when the information is clearly present. 
+The field appears as prose in some contracts and as a structured table in others. What is the most effective fix?
+- A) Rewrite the extraction instructions in more detail
+- B) Add a validation-retry loop that flags null payment_terms and asks Claude to look again
+- C) Add few-shot examples showing both formats with reasoning explaining where to look regardless of structure
+- D) Lower the temperature to reduce variation between runs
 
-| Q | Answer | Key Reasoning |
-|---|--------|---------------|
-| Q1 | C — Disable style category | One noisy category destroys trust in all. Fix in isolation. |
-| Q2 | B — Few-shot examples with reasoning | Instructions aren't holding. Examples are the next lever, not rewriting instructions. |
-| Q3 | C — `"any"` | Mixed unclassified stream, three tools, guaranteed output needed. Only `"any"` delivers all three. |
-| Q4 | B — Make field nullable | Required field + no null option + absent information = fabrication. Fix upstream in schema. |
-| Q5 | B — Make `jurisdiction` nullable | Fabricated values on retry = diagnostic signal that information is absent. Schema fix, not retry fix. |
-| Q6 | B — Nightly audit + weekly report only | Pre-merge and real-time are blocking workflows. They stay synchronous regardless of cost savings. |
-| Q7 | C — Cross-file integration pass | Cross-file data flow is invisible to per-file passes. Integration pass specifically addresses connections spanning files. |
-| Q8 | B — Resubmit 83 by custom_id + refine sample | Two distinct problems: surgical resubmission for current failures, sample-and-refine for prevention on next run. |
+Q3. You are building a document processing pipeline. Three document types arrive in a mixed unclassified stream: invoices, contracts, and purchase orders. 
+Each has its own dedicated extraction tool. You need guaranteed structured output regardless of which document type arrives. Which tool_choice setting is correct?
+- A) "auto"
+- B) {"type": "tool", "name": "extract_invoice"}
+- C) {"type": "tool", "name": "classify_document"}
+- D) "any"
+
+Q4. Your invoice extraction schema marks `purchase_order_number` as required with no null option. 35% of invoices are direct orders with no PO number. 
+What will Claude do and what is the correct fix?
+- A) Extraction will fail with a schema validation error. Fix: remove the field from the schema entirely.
+- B) Claude will fabricate plausible-looking PO numbers. Fix: make the field nullable in the schema.
+- C) Claude will return an empty string. Fix: add a validation-retry loop to catch empty strings.
+- D) Claude will skip those invoices and return no output. Fix: add PO numbers to source documents before processing.
+
+Q5. A validation-retry loop is returning fabricated values for `governing_law` on 40% of documents. 
+The values are plausible jurisdictions not present in the source. 
+You are currently sending back the original document, the failed extraction, and the specific validation error on each retry. 
+What is the correct diagnosis and fix?
+- A) The retry feedback prompt lacks enough detail. Fix: add more specific instructions to the retry message.
+- B) The information is genuinely absent from those documents. Fix: make `governing_law` nullable and remove it from required fields.
+- C) The model needs more examples of jurisdiction extraction. Fix: add few-shot examples covering different jurisdiction formats.
+- D) The retry loop needs more attempts to converge. Fix: increase max retries from 2 to 5.
+
+Q6. Your team runs four Claude workflows: a pre-merge code reviewer, a nightly dependency vulnerability audit, a real-time customer data extractor, and a weekly compliance report generator. 
+An engineering manager proposes migrating all four to the Message Batches API to achieve 50% cost savings. Which workflows should be migrated?
+- A) All four — the cost saving justifies accepting variable latency
+- B) All four except the pre-merge code reviewer
+- C) Nightly dependency audit and weekly compliance report only
+- D) None — the Batches API does not support tool_use
+
+Q7. A single Claude instance reviews an 80-file codebase in one pass. A security vulnerability in file 6 passes unsanitised user input into a function called in file 71. 
+The review misses the connection entirely. Which architecture element specifically addresses this failure?
+- A) Per-file local analysis passes using separate instances
+- B) Confidence-based routing of low-confidence findings to human review
+- C) Increasing the context window to fit all 80 files in a single pass
+- D) A cross-file integration pass that reviews all per-file findings together
+
+Q8. You submit 1,000 documents to the Message Batches API. 94 fail. You also notice your prompt performed poorly on a category of edge cases you have since identified. 
+What is the correct recovery and prevention strategy?
+- A) Resubmit all 1,000 documents with an improved prompt to ensure consistency
+- B) Identify the 94 failures by custom_id, resubmit only those with targeted fixes, and refine the prompt on a small sample before the next full batch run
+- C) Resubmit the 94 failures immediately with the same prompt — transient errors often resolve on retry
+-D) Process only the 906 successes and discard the failures to avoid additional API costs
+
+
+---
+## Domain 4 Practice Exam Results
+
+| Q | Answer | Concept |
+|---|---|---|
+| 1 | C ✓ | Categorical isolation |
+| 2 | C ✓ | Few-shot examples over instructions |
+| 3 | D ✓ | Tool choice guarantees output |
+| 4 | B ✓ | Schema fixes for missing data |
+| 5 | B ✓ | Nullable fields vs fabrication |
+| 6 | C ✓ | Audit timing and blocking |
+| 7 | D ✓ | Cross-file integration |
+| 8 | B ✓ | Batch resubmission and sampling |
 
 ---
 

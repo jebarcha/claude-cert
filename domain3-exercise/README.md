@@ -408,21 +408,78 @@ Three things to notice:
 3. Triggers on `pull_request` — runs on every PR opened or updated
 
 ---
+## Domain 3 Practice Exam
+Q1. Your team stores API naming conventions in `~/.claude/CLAUDE.md` on the lead developer's machine. 
+A new developer joins, clones the repo, and Claude Code ignores all naming conventions. What is the root cause?
+- A) The new developer needs to reinstall Claude Code
+- B) The conventions are in user-level config and are never shared via git
+- C) The .claude/ directory was not committed to the repo
+- D) The new developer needs to run /memory to load the conventions
 
-## Practice Exam Results
+Q2. A developer uses `/memory` and notices `.claude/rules/terraform.md` is not listed despite the file existing on disk. What is the most likely cause?
+- A) Path-specific rule files cannot be verified with /memory
+- B) The glob pattern in the frontmatter is incorrect
+- C) The file is not imported via @import in the project CLAUDE.md
+- D) The file must be in the root directory to be recognised
 
-**Score: 8/8 — Exam Ready**
+Q3. A team wants a `/security-check` command available to all developers automatically when they clone the repo. 
+A developer also wants a personal `/my-security-check` with extra steps that should not affect teammates. Where does each file go?
+- A) Both in .claude/commands/
+- B) Both in ~/.claude/commands/
+- C) Team command in ~/.claude/commands/, personal in .claude/commands/
+- D) Team command in .claude/commands/, personal in ~/.claude/commands/
 
-| Q | Topic | Answer | Result |
-|---|---|---|---|
-| 1 | CLAUDE.md hierarchy — new team member not receiving instructions | B — Move to `.claude/CLAUDE.md` | ✅ |
-| 2 | /memory debugging — file not appearing | B — Not imported via @import in project CLAUDE.md | ✅ |
-| 3 | Commands directory structure — team vs personal | B — Team in `.claude/commands/`, personal in `~/.claude/commands/` | ✅ |
-| 4 | Path-specific rules — test files across 40+ directories | C — `.claude/rules/testing.md` with `paths: ["**/*.test.tsx"]` | ✅ |
-| 5 | Plan vs direct execution — auth library migration, unknown blast radius | C — Plan mode then direct execution | ✅ |
-| 6 | Explore subagent — context filling with discovery output | B — Use Explore subagent to isolate output and return summaries | ✅ |
-| 7 | Iterative refinement — prose interpreted differently each time | C — Provide 2–3 concrete input/output examples | ✅ |
-| 8 | CI/CD — pipeline hangs indefinitely | B — Add the `-p` flag | ✅ |
+Q4. A codebase has Terraform files spread across `infrastructure/`, `modules/`, and `environments/` directories. 
+The team wants Terraform conventions to apply whenever any .tf file is edited. Which frontmatter is correct?
+- A) paths: ["terraform/**/*"]
+- B) paths: ["**/*.tf"]
+- C) paths: ["infrastructure/**/*", "modules/**/*", "environments/**/*"]
+- D) paths: ["*.tf"]
+
+Q5. A developer needs to migrate an authentication library across a large codebase. 
+The new library has a different API and the full number of affected files is unknown. What is the correct approach?
+- A) Direct execution — library migrations follow a standard pattern
+- B) Plan mode only — map every affected file before touching anything
+- C) Plan mode to understand the full scope, then direct execution to implement
+- D) Use the Explore subagent to generate a file list, then skip planning
+
+Q6.During a large refactoring task, a developer notices the main conversation context is filling up with hundreds of lines of codebase discovery output. 
+What is the correct tool to address this?
+- A) Start a new Claude Code session for each phase
+- B) Switch to plan mode to reduce output verbosity
+- C) Use `context: fork` in the project CLAUDE.md
+- D) Use the Explore subagent to isolate discovery output and return only summaries
+
+Q7. A developer has described a desired code transformation four times in prose. Each time Claude Code produces a different result. What should they do first?
+- A) Batch all four previous descriptions into one message
+- B) Use the interview pattern — have Claude Code ask clarifying questions
+- C) Provide 2–3 concrete input/output examples of the transformation
+- D) Write failing tests and share the output with Claude Code
+
+Q8. A CI pipeline runs the following and hangs indefinitely every time:
+```
+claude "Analyse this PR for security issues"
+```
+What is the correct fix?
+- A) Add a timeout flag to prevent indefinite waiting
+- B) Move the step to run after merge rather than on pull request
+- C) Add the -p flag to run Claude Code in non-interactive mode
+- D) Add --output-format json to prevent Claude from waiting for input
+
+
+---
+## Domain 3 Practice Exam Results
+
+| Q | Answer | Concept |
+|---|---|---|
+| 1 | B ✓ | CLAUDE.md hierarchy |
+| 2 | C ✓ | Memory import configuration |
+| 3 | D ✓ | Commands directory scoping |
+| 4 | B ✓ | Path-specific rules |
+| 5 | C ✓ | Plan vs direct execution |
+| 6 | D ✓ | Subagent context isolation |
+| 7 | C ✓ | Iterative refinement examples |
+| 8 | C ✓ | CI/CD pipeline flags |
 
 ---
 

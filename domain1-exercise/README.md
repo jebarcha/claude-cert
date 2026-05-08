@@ -305,9 +305,88 @@ Resuming after code modifications causes the agent to reason from cached tool re
 
 ---
 
-## Domain 1 Practice Exam Results
+## Domain 1 Practice Exam
+Q1. A customer support agent processes refunds. Audit logs show that 6% of refunds are processed without completing identity verification, occasionally crediting the wrong account. 
+The engineering team proposes rewriting the system prompt with explicit, step-by-step verification instructions.
+What is the most appropriate fix?
+- A) Implement a programmatic gate that requires a verified identity token before the refund tool executes
+- B) Rewrite the system prompt with stronger, more explicit verification instructions
+- C) Add few-shot examples demonstrating correct verification behaviour before refund processing
+- D) Implement a PostToolUse hook that checks verification status after the refund completes
 
-**Score: 10/10**
+Q2. An agentic loop implementation checks if `response.content[0].type == "text"` to determine when to exit the loop. 
+In production, the agent occasionally stops mid-task without completing its work.
+What is the root cause?
+- A) The model is returning malformed responses that confuse the loop logic
+- B) Claude can return text content alongside `tool_use` blocks in the same response, making content type an unreliable termination signal
+- C) The loop is hitting an iteration cap before the task completes
+- D) The conversation history is not being appended correctly between iterations
+
+Q3. A multi-agent research system produces a report on "the future of renewable energy." The report covers solar and wind in exhaustive detail. 
+Geothermal, tidal, biomass, and hydrogen are entirely absent. All subagents completed successfully with no errors. Where is the root cause?
+- A) The web search subagent used search queries that returned biased results favouring solar and wind
+- B) The synthesis subagent did not request additional information from the other subagents
+- C) The coordinator's task decomposition assigned only solar and wind as research subtopics
+- D) The document analysis subagent filtered out sources unrelated to its initial parameters
+
+Q4. A coordinator agent is spawning subagents sequentially — invoking the web search agent, waiting for results, then invoking the document analysis agent. 
+The pipeline is too slow for production latency requirements.
+What is the correct architectural fix?
+- A) Increase the timeout limits on each subagent invocation
+- B) Emit multiple Task tool calls in a single coordinator response to spawn subagents in parallel
+- C) Combine the web search and document analysis functions into a single subagent
+- D) Use fork_session to run the subagents in separate branches
+
+Q5. A synthesis subagent produces a report containing numerous unsourced claims. 
+Investigation shows the web search and document analysis subagents are both returning accurate, well-sourced findings.
+What is the root cause and fix?
+- A) The synthesis subagent's system prompt does not instruct it to include citations; add citation instructions
+- B) The findings passed to the synthesis subagent lack structured metadata linking claims to sources; require subagents to output structured claim-source mappings
+- C) The coordinator is summarising subagent outputs before passing them forward, losing source detail; pass raw outputs instead
+- D) The synthesis subagent needs access to the original source URLs via a web fetch tool
+
+Q6. An agent SDK manages cloud infrastructure. The agent occasionally terminates running production database instances when asked to scale down development environments, because it misclassifies environment types. Database termination is irreversible.
+Which solution correctly addresses this?
+- A) Add a PostToolUse hook that logs the environment type after termination for audit purposes
+- B) Rewrite the system prompt to include explicit environment classification rules
+- C) Implement a tool call interception hook that checks the environment tag before the termination tool executes
+- D) Add a routing classifier that detects termination requests and routes them to a separate handling pipeline
+
+Q7. A developer has run a long session analysing a codebase. They then modify four files and resume the session. 
+The agent begins giving advice that contradicts the new structure of the modified files.
+What is the correct resolution?
+- A) Resume the session and ask the agent to re-analyse all files from scratch
+- B) Fork the session to create a clean branch without the stale context
+- C) Start a fresh session, inject a summary of valid prior findings, and identify the four changed files for targeted re-analysis
+- D) Clear the conversation history and resubmit the original task
+
+Q8. A coordinator agent decomposes a complex research task and invokes three subagents. 
+The second subagent's findings are highly relevant to the third subagent's work, but the third subagent produces results that ignore the second subagent's conclusions entirely.
+What is the most likely cause?
+- A) The third subagent's tool restrictions prevent it from accessing the second subagent's outputs
+- B) The coordinator did not include the second subagent's findings in the third subagent's prompt
+- C) The subagents are sharing a context window and the second agent's output was truncated
+- D) The third subagent requires a fork_session to access prior agent outputs
+
+Q9. A code review agent processes a 20-file pull request in a single pass. Reviews are thorough for the first six files but become increasingly shallow. 
+The agent approves a security vulnerability in file 18 that it correctly flagged as critical in file 4, where the code is identical.
+What architectural pattern resolves this?
+- A) Increase the model's context window to accommodate all 20 files simultaneously
+- B) Implement per-file sequential analysis passes followed by a separate cross-file integration pass
+- C) Use dynamic adaptive decomposition to let the agent decide which files to prioritise
+- D) Split the pull request into two batches of 10 files and run separate review agents
+
+Q10. A `PostToolUse` hook is implemented in an agent that uses five different data source tools. Each tool returns timestamps in a different format. 
+The hook normalises all timestamps to ISO 8601 before the model processes the results.
+What is the primary architectural benefit of this approach?
+- A) It reduces the number of API calls required to complete each task
+- B) It ensures the model receives consistent, clean data regardless of which tool produced it, removing format-handling complexity from the model's reasoning
+- C) It prevents the model from calling tools that return malformed data
+- D) It allows the model to call multiple tools simultaneously without format conflicts
+
+---
+
+## Domain 1 Practice Exam Results
 
 | Q | Answer | Concept |
 |---|---|---|

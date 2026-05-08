@@ -469,35 +469,78 @@ Using Glob for step 1 would fail — Glob cannot search inside files. Using Grep
 
 ---
 
-## Practice Exam Results
+## Domain 2 Practice Exam
+Q1. A customer support agent has two tools: `get_customer` (description: "Retrieves customer information") and `lookup_order` (description: "Retrieves order information"). 
+The agent consistently routes order status queries to `get_customer`. What is the correct first fix?
+- A) Add few-shot examples to the system prompt showing correct tool selection
+- B) Build a routing classifier that pre-processes user queries before they reach the agent  
+- C) Expand both tool descriptions to include explicit boundaries, example queries, and cross-references to each other  
+- D) Consolidate both tools into a single `get_customer_and_order` tool
 
-**Score: 6/7** — Exam ready.
+Q2. An agent calls a tool to look up a customer record. The tool returns an empty array. The agent retries three times then escalates to a human operator. 
+The human checks the database and confirms the customer account does not exist. What was the root cause of the incorrect behaviour?
+- A) The tool should have returned `isError: true` with `errorCategory: "transient"` so the agent knew to retry
+- B) The tool returned a valid empty result but did not distinguish it from an access failure, causing the agent to treat "no results" as "something went wrong"
+- C) The agent's retry logic was too aggressive and should have a maximum of one retry
+- D) The human escalation path should not be triggered by empty results under any circumstances
 
-| Q | Topic | Result |
-|---|-------|--------|
-| Q1 | Tool descriptions and misrouting | ✅ |
-| Q2 | Access failure vs valid empty result | ✅ |
-| Q3 | Business error and isRetryable | ❌ |
-| Q4 | Scoped cross-role tools | ✅ |
-| Q5 | tool_choice forced selection | ✅ |
-| Q6 | MCP server configuration scoping | ✅ |
-| Q7 | Grep then Glob tool sequence | ✅ |
+Q3. A tool returns the following response:
+```
+{
+  "isError": true,
+  "content": {
+    "errorCategory": "business",
+    "isRetryable": false,
+    "description": "Refund of £300 exceeds the maximum allowed refund of £100 for this account tier."
+  }
+}
+```
+The agent retries the request twice before failing. What is wrong?
+- A) The error category should be "validation" because the input amount was incorrect
+- B) The agent is ignoring isRetryable: false — business errors are not retryable and require an alternative workflow
+- C) The tool should not use isError: true for business rule violations
+- D) The retry limit should be three attempts before treating an error as non-retryable
 
-### Q3 — The One to Revisit
+Q4. A synthesis agent in a multi-agent system frequently needs to verify simple facts during document synthesis. 
+Currently it returns control to the coordinator for every verification, adding 3 round trips per task. 
+85% of verifications are simple lookups. What is the correct fix?
+- A) Give the synthesis agent all verification tools so it never needs to contact the coordinator
+- B) Increase the coordinator's processing speed to reduce round-trip latency
+- C) Give the synthesis agent a scoped `verify_fact` tool for simple lookups, routing complex verifications through the coordinator as before
+- D) Merge the synthesis agent and verification agent into a single agent
 
-**Question:** A tool returns `errorCategory: "business"` and `isRetryable: false`. The agent retries twice before failing. What is wrong?
+Q5. An agent must always call `validate_schema` as its first action before processing any document. 
+Developers have observed it sometimes skips this step. Which `tool_choice` configuration enforces the mandatory first step?
+- A) "tool_choice": "auto"
+- B) "tool_choice": "any"
+- C) "tool_choice": {"type": "tool", "name": "validate_schema"}
+- D) Add an instruction to the system prompt: "Always call validate_schema first"
 
-**Your answer:** C — The tool should not use `isError: true` for business rule violations.
+Q6. A team of 5 developers needs to share an MCP server configuration for an internal documentation tool. 
+A junior developer proposes storing each person's configuration in `~/.claude.json`. What is wrong with this approach and what is correct?
+- A) `~/.claude.json` cannot store MCP configurations; use environment variables instead
+- B) `~/.claude.json` is personal and not shared — the configuration should go in `.mcp.json` in the project repository so it is version-controlled and available to all team members
+- C) The configuration should be stored in the system prompt so all agents have access to it
+- D) Individual configurations in ~/.claude.json are correct because each developer may need different tool access
 
-**Correct answer:** B — The agent is ignoring `isRetryable: false`.
+Q7. A developer needs to find all files that reference a deprecated function `oldPaymentFlow()` and then find the test files for each of those source files. What is the correct tool sequence?
+- A) Glob to find files containing `oldPaymentFlow()`, then Grep to find their test files
+- B) Grep to find files containing `oldPaymentFlow()`, then Glob to find test files matching those filenames
+- C) Read every file in the codebase to identify references, then Grep for test files
+- D) Grep to find files containing `oldPaymentFlow()`, then Grep again to find test files containing the same function name
 
-**Why:** The tool responded correctly. `isError: true` is exactly right for a business error — the tool genuinely could not complete the requested action. The problem is the *agent's behaviour*. It retried despite being explicitly told not to.
+---
+## Domain 2 Practice Exam Results
 
-**Key distinction:**
-- Error response malformed or missing information → the **tool** is the problem
-- Error response correct but agent retries anyway → the **agent logic** is the problem
-
-In Q3, the tool is correct. The agent is broken.
+| Q | Answer | Concept |
+|---|---|---|
+| 1 | C ✓ | Tool descriptions and misrouting |
+| 2 | B ✓ | Access failure vs valid empty result |
+| 3 | B ✓ | Business error and isRetryable |
+| 4 | C ✓ | Scoped cross-role tools |
+| 5 | C ✓ | tool_choice forced selection |
+| 6 | B ✓ | MCP server configuration scoping |
+| 7 | B ✓ | Grep then Glob tool sequence |
 
 ---
 

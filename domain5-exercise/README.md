@@ -375,19 +375,69 @@ Format should match content type. Do not flatten everything into one uniform for
 | Mixed findings | Sectioned document with appropriate format per section |
 
 ---
+## Domain 5 Practice Exam
+Q1. A customer support agent is handling a complex billing dispute. The conversation is now 15 turns long. 
+The engineering team decides to summarise earlier turns to reduce token usage. After summarisation, the agent correctly identifies the customer's frustration but processes a refund for the wrong amount.
+What is the root cause of this failure, and what is the correct architectural fix?
+- A) The context window was too small — the fix is to increase the token limit
+- B) Transactional facts were included in conversational history that was summarised — the fix is a persistent case facts block excluded from summarisation
+- C) The agent lacked access to the order database — the fix is to add a tool call for order lookup
+- D) The summarisation prompt was poorly written — the fix is to improve the summarisation instructions
 
-## Practice Exam — Your Results: 6/6 ✓
+Q2. A customer contacts support and says: "This is the third time I've had this problem. I'm sick of dealing with this. Just fix it or I'm leaving."
+The support agent's escalation logic flags high negative sentiment and routes the case to a human agent without attempting resolution.
+What is wrong with this design?
+- A) The agent should have asked for the customer's account number before escalating
+- B) Sentiment-based escalation is unreliable — frustration does not indicate case complexity, and the agent should have attempted resolution first
+- C) The agent escalated correctly — repeated issues always warrant human review
+- D) The agent should have applied a loyalty discount before escalating to retain the customer
 
-**Pass threshold:** 5/6
+Q3. A multi-agent research pipeline has three agents. Agent A retrieves academic sources. Agent B synthesises findings. Agent C produces the final report. 
+The final report states: "Carbon capture efficiency improved by 34% between 2019 and 2023."
+A reviewer cannot verify this claim because the source, publication date, and original excerpt are not present in the output.
+Which design failure caused this, and what is the correct fix?
+- A) Agent C should have included a bibliography section at the end of the report
+- B) Agent B should have searched for additional sources to corroborate the 34% figure
+- C) Structured claim-source mappings were not preserved through the pipeline — each finding should travel as a structured object containing claim, source URL, document name, excerpt, and publication date
+- D) Agent A should have filtered out sources older than 12 months to prevent stale data
 
-| Question | Topic | Your answer | Result |
-|---|---|---|---|
-| Q1 | Progressive summarisation trap — root cause and fix | B — Persistent case facts block | ✓ Correct |
-| Q2 | Sentiment-based escalation | B — Unreliable trigger, attempt resolution first | ✓ Correct |
-| Q3 | Claim-source mappings not preserved through pipeline | C — Structured claim-source mappings | ✓ Correct |
-| Q4 | Context degradation — agent producing generic outputs | B — Scratchpad files or subagent delegation | ✓ Correct |
-| Q5 | Aggregate metrics trap + missing ongoing sampling | B — Segment validation + stratified sampling | ✓ Correct |
-| Q6 | Conflicting sources — correct synthesis behaviour | D — Annotate both with attribution, consumer decides | ✓ Correct |
+Q4. A codebase exploration agent is in its 40th turn of a session. The engineering team notices the agent has stopped referencing specific class names 
+and file paths it identified earlier, and is instead producing responses like: "in a typical system of this type, you would expect the authentication logic to be handled by a middleware layer."
+What has occurred and what is the most appropriate mitigation?
+- A) The agent has reached its knowledge limit on this codebase — the fix is to provide better documentation
+- B) Context degradation has occurred — the fix is to use scratchpad files to externalise key findings, or delegate deep investigations to subagents with fresh contexts
+- C) The agent is hallucinating — the fix is to reduce the temperature setting to make outputs more deterministic
+- D) The session has exceeded the recommended length — the fix is to restart from the beginning with a larger context window
+
+Q5. A structured data extraction pipeline achieves 97% overall accuracy on a validation set. 
+The team decides to remove human review entirely and automate all extractions. 
+Six weeks later they discover a 43% error rate on invoices from overseas suppliers, which use a non-standard date format.
+Which two design failures led to this outcome?
+- A) The model was not fine-tuned on overseas invoice formats, and the context window was insufficient
+- B) Overall accuracy was not broken down by document type and field segment before automating, and there was no ongoing stratified random sampling to detect novel error patterns after launch
+- C) The confidence threshold was set too high, routing too many extractions to human review before launch
+- D) The validation set was too small — a larger sample would have caught the overseas invoice issue
+
+Q6. A research pipeline retrieves two credible sources reporting different figures for the same statistic. 
+Source A reports 22% market penetration; Source B reports 31% market penetration for the same metric and time period.
+What is the correct way for the synthesis agent to handle this conflict?
+- A) Select the more recent source and discard the older figure to ensure the output reflects current data
+- B) Average the two figures and report 26.5% as the consensus estimate
+- C) Select the figure from the more authoritative source based on its domain reputation
+- D) Annotate the output with both figures, full source attribution for each, and note that figures differ — preserving the conflict for the consumer to resolve
+
+
+---
+## Domain 5 Practice Exam Results
+
+| Q | Answer | Concept |
+|---|---|---|
+| 1 | B ✓ | Progressive summarisation |
+| 2 | B ✓ | Sentiment-based escalation |
+| 3 | C ✓ | Claim-source mappings |
+| 4 | B ✓ | Context degradation remediation |
+| 5 | B ✓ | Aggregate metrics and sampling |
+| 6 | D ✓ | Conflicting source synthesis |
 
 ---
 

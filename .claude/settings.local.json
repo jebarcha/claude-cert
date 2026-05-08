@@ -6,7 +6,12 @@
       "Bash(Get-ChildItem -Path . -Depth 2 -Exclude venv)",
       "Bash(Select-Object -Property FullName, PSIsContainer)",
       "Bash(git config *)",
-      "PowerShell(@\\(\"domain1-exercise\", \"domain2-exercise\", \"domain4-exercise\", \"domain5-exercise\"\\) | ForEach-Object { Test-Path \"d:\\\\demos\\\\claude-cert\\\\$_\\\\.git\" })"
+      "PowerShell(@\\(\"domain1-exercise\", \"domain2-exercise\", \"domain4-exercise\", \"domain5-exercise\"\\) | ForEach-Object { Test-Path \"d:\\\\demos\\\\claude-cert\\\\$_\\\\.git\" })",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(python convert_to_pdf.py)",
+      "Bash(pip install *)",
+      "Bash(where wkhtmltopdf *)"
     ]
   }
 }
