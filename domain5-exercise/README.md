@@ -948,3 +948,8 @@ In `output_timeout.json`, find `subagent_b_output.analysis.coverage_gaps`. Confi
 
 *Domain 5 complete. Score: 6/6 on practice exam.*
 *Next: apply these concepts when you encounter Customer Support, Multi-Agent Research, and Structured Data Extraction scenarios in other domains.*
+
+---
+
+## Other Excellent resource
+https://claude-cert-arch-guide.moisesprat.dev/domain5

@@ -5,11 +5,6 @@
 
 ---
 
-## My Familiarity Starting Point
-**None** — started from scratch with no prior experience building agentic systems.
-
----
-
 ## Core Mental Model
 
 A regular API call is a single exchange. You send a message, Claude responds, done.
@@ -448,27 +443,11 @@ domain1-exercise/
 | Citations in the final report | Structured context passing preserved attribution |
 | `stop_reason` driving each loop | Task statement 1.1 — correct loop termination |
 
-### Issues encountered and fixed
+### Set your API key in `.env` file (see `.env.example`)
 
-**Issue 1 — API key not setting on PowerShell**
-`set ANTHROPIC_API_KEY=value` is CMD syntax. PowerShell requires:
 ```powershell
 $env:ANTHROPIC_API_KEY = "your-key-here"
 ```
 
-**Issue 2 — `BadRequestError: assistant message prefill`**
-`response.content` returns Pydantic objects. Appending them directly caused the API to reject the message. Fix: serialise with `.model_dump()` before appending, and only append the assistant message inside the `tool_use` branch — immediately before tool results. This guarantees the conversation always ends with a user message before the next API call.
-
-```python
-# Correct pattern
-messages.append({
-    "role": "assistant",
-    "content": [block.model_dump() for block in response.content]
-})
-# Then immediately append tool results
-messages.append({"role": "user", "content": tool_results})
-```
-
----
-
-*Claude Certified Architect (Foundations) — Domain 1 Study Notes*
+## Other Excellent resource
+https://claude-cert-arch-guide.moisesprat.dev/domain1

@@ -628,4 +628,5 @@ python main.py
 
 ---
 
-*Claude Certified Architect (Foundations) — Domain 4 Study Notes*
+## Other Excellent resource
+https://claude-cert-arch-guide.moisesprat.dev/domain4

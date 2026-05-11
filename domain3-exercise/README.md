@@ -672,4 +672,5 @@ git commit -m "Add Claude Code configuration for exam practice"
 
 ---
 
-*Domain 3 complete. Good luck on the exam.*
+## Other Excellent resource
+https://claude-cert-arch-guide.moisesprat.dev/domain3

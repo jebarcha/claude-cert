@@ -839,3 +839,8 @@ Pay particular attention to `CUST-NOTFOUND`. With `isError: false` and `querySta
 |------|-------|-------------------|
 | `.mcp.json` | Project / team | Yes |
 | `~/.claude.json` | Personal | No |
+
+---
+
+# Other Excellent resource
+https://claude-cert-arch-guide.moisesprat.dev/domain2
