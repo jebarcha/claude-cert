@@ -12,11 +12,11 @@ This repository contains five domains covering all tested areas of agentic archi
 
 | # | Domain | Weight | Status | Notes |
 |---|--------|--------|--------|-------|
-| 1 | **Agentic Architecture & Orchestration** | 27% | Complete ✓ | [Domain 1 README](domain1-exercise/README.md) |
-| 2 | **Tool Design & MCP Integration** | 18% | Complete ✓ | [Domain 2 README](domain2-exercise/README.md) |
-| 3 | **Claude Code Configuration & Workflows** | 20% | Complete ✓ | [Domain 3 README](domain3-exercise/README.md) |
-| 4 | **Prompt Engineering & Structured Output** | 20% | Complete ✓ | [Domain 4 README](domain4-exercise/README.md) |
-| 5 | **Context Management & Reliability** | 15% | Complete ✓ | [Domain 5 README](domain5-exercise/README.md) |
+| 1 | **Agentic Architecture & Orchestration** | 27% | Complete ✓ | [Domain 1 README](domain1-agentic-architecture-and-orquestation/README.md) |
+| 2 | **Tool Design & MCP Integration** | 18% | Complete ✓ | [Domain 2 README](domain2-tool-design-and-mpc-integration/README.md) |
+| 3 | **Claude Code Configuration & Workflows** | 20% | Complete ✓ | [Domain 3 README](domain3-claudecode-config-and-workflows/README.md) |
+| 4 | **Prompt Engineering & Structured Output** | 20% | Complete ✓ | [Domain 4 README](domain4-prompt-engineering-and-structure-output/README.md) |
+| 5 | **Context Management & Reliability** | 15% | Complete ✓ | [Domain 5 README](domain5-context-management-and-reliability/README.md) |
 
 ---
 
@@ -24,7 +24,7 @@ This repository contains five domains covering all tested areas of agentic archi
 
 Each domain has its own `README.md` file with detailed notes:
 
-### [Domain 1: Agentic Architecture & Orchestration](domain1-exercise/README.md)
+### [Domain 1: Agentic Architecture & Orchestration](domain1-agentic-architecture-and-orquestation/README.md)
 **27% of exam** — The foundation. Master loops, multi-agent orchestration, task decomposition.
 
 **Key concepts:**
@@ -43,7 +43,7 @@ Each domain has its own `README.md` file with detailed notes:
 
 ---
 
-### [Domain 2: Tool Design & MCP Integration](domain2-exercise/README.md)
+### [Domain 2: Tool Design & MCP Integration](domain2-tool-design-and-mpc-integration/README.md)
 **18% of exam** — Tools are the language models read. Learn to design them right.
 
 **Key concepts:**
@@ -63,7 +63,7 @@ Each domain has its own `README.md` file with detailed notes:
 
 ---
 
-### [Domain 3: Claude Code Configuration & Workflows](domain3-exercise/README.md)
+### [Domain 3: Claude Code Configuration & Workflows](domain3-claudecode-config-and-workflows/README.md)
 **20% of exam** — Configure Claude Code for consistent, team-wide, deterministic workflows.
 
 **Key concepts:**
@@ -82,7 +82,7 @@ Each domain has its own `README.md` file with detailed notes:
 
 ---
 
-### [Domain 4: Prompt Engineering & Structured Output](domain4-exercise/README.md)
+### [Domain 4: Prompt Engineering & Structured Output](domain4-prompt-engineering-and-structure-output/README.md)
 **20% of exam** — The right technique for the right problem. Six task statements.
 
 **Key concepts:**
@@ -101,7 +101,7 @@ Each domain has its own `README.md` file with detailed notes:
 
 ---
 
-### [Domain 5: Context Management & Reliability](domain5-exercise/README.md)
+### [Domain 5: Context Management & Reliability](domain5-context-management-and-reliability/README.md)
 **15% of exam** — The glue. Makes other domains work at scale.
 
 **Key concepts:**
@@ -229,30 +229,30 @@ Each domain has its own `README.md` file with detailed notes:
 ```
 .
 ├── README.md (this file)
-├── domain1-exercise/
+├── domain1-agentic-architecture-and-orquestation/
 │   ├── README.md                  # Agentic Architecture & Orchestration
 │   ├── coordinator.py             # Hub-and-spoke orchestration
 │   ├── subagents.py               # Isolated agentic loops
 │   ├── hooks.py                   # PostToolUse normalization
 │   └── main.py                    # Entry point
-├── domain2-exercise/
+├── domain2-tool-design-and-mpc-integration/
 │   ├── README.md                  # Tool Design & MCP Integration
 │   ├── server_broken.py           # Misrouting demonstration
 │   └── server_fixed.py            # Corrected tool descriptions
-├── domain3-exercise/
+├── domain3-claudecode-config-and-workflows/
 │   ├── README.md                  # Claude Code Configuration & Workflows
 │   └── .claude/
 │       ├── CLAUDE.md              # Project-level config
 │       ├── commands/              # Slash commands
 │       ├── rules/                 # Path-specific rules
 │       └── skills/                # Custom skills
-├── domain4-exercise/
+├── domain4-prompt-engineering-and-structure-output/
 │   ├── README.md                  # Prompt Engineering & Structured Output
 │   ├── documents.py               # Sample invoices
 │   ├── extractor.py               # Schema + few-shot + validation-retry
 │   ├── batch_processor.py         # Batch API integration
 │   └── main.py                    # Entry point
-├── domain5-exercise/
+├── domain5-context-management-and-reliability/
 │   ├── README.md                  # Context Management & Reliability
 │   ├── case_facts.py              # Persistent case facts block
 │   ├── subagent_a.py              # Research with structured errors
@@ -294,15 +294,15 @@ pip install anthropic python-dotenv
 ### Run a Build Exercise
 ```bash
 # Domain 1 multi-agent system
-cd domain1-exercise
+cd domain1-agentic-architecture-and-orquestation
 python main.py
 
 # Domain 4 invoice pipeline
-cd domain4-exercise
+cd domain4-prompt-engineering-and-structure-output
 python main.py
 
 # Domain 5 capstone
-cd domain5-exercise
+cd domain5-context-management-and-reliability
 python run.py
 ```
 

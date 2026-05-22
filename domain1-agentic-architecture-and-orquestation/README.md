@@ -426,7 +426,7 @@ A coordinator agent with:
 ### File structure
 
 ```
-domain1-exercise/
+domain1-agentic-architecture-and-orquestation/
 ├── coordinator.py   — orchestration, gate, synthesis prompt
 ├── subagents.py     — two isolated agentic loops
 ├── hooks.py         — PostToolUse normalisation
